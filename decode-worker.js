@@ -17,6 +17,18 @@ self.onmessage = (event) => {
       alive.add(1);
       urgent = 0;
       self.postMessage({ cmd: "ready", summary: file.summary() });
+      const soundtrack = file.index.audio;
+      if (soundtrack && soundtrack.codec && soundtrack.length > 0) {
+        const start = soundtrack.offset;
+        const end = start + soundtrack.length;
+        if (start >= 0 && end <= file.bytes.length) {
+          const bytes = file.bytes.slice(start, end);
+          self.postMessage({
+            cmd: "audio", codec: soundtrack.codec, start: soundtrack.start || 0,
+            gain: soundtrack.gain ?? 1, bytes,
+          }, [bytes.buffer]);
+        }
+      }
       pump();
     } catch (error) {
       self.postMessage({ cmd: "error", message: error.message || String(error) });

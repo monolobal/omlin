@@ -13,6 +13,10 @@ const playBtn = document.querySelector("#play");
 const pointsEl = document.querySelector("#points");
 const secondsEl = document.querySelector("#seconds");
 
+let soundtrack = null;
+let soundtrackStart = 0;
+let soundtrackBlocked = false;
+
 let renderer = null;
 try {
   renderer = createRenderer(canvas);
@@ -115,10 +119,44 @@ worker.onmessage = (event) => {
     rec.samples[msg.state] = { pos: msg.pos, quat: msg.quat, rgba: msg.rgba };
   } else if (msg.cmd === "progress") {
     if (!frames) statusEl.textContent = `正在解码，第 ${msg.w + 1} 段`;
+  } else if (msg.cmd === "audio") {
+    attachSoundtrack(msg);
   } else if (msg.cmd === "error") {
     statusEl.textContent = msg.message;
   }
 };
+
+function attachSoundtrack(msg) {
+  const type = msg.codec === "mp3" ? "audio/mpeg" : "audio/mp4";
+  soundtrack = new Audio(URL.createObjectURL(new Blob([msg.bytes], { type })));
+  soundtrack.preload = "auto";
+  const gain = Number(msg.gain);
+  soundtrack.volume = Number.isFinite(gain) ? Math.min(1, Math.max(0, gain)) : 1;
+  soundtrackStart = Number(msg.start) || 0;
+}
+
+function syncSoundtrack() {
+  const audio = soundtrack;
+  if (!audio || !summary || !Number.isFinite(audio.duration)) return;
+  const local = time - soundtrackStart;
+  const audible = playing && !scrubbing && local >= 0 && local < audio.duration - 0.02;
+  if (!audible) {
+    if (!audio.paused) audio.pause();
+    return;
+  }
+  const drifted = Math.abs(audio.currentTime - local) > 0.15;
+  if (audio.paused || drifted) {
+    if (drifted) audio.currentTime = local;
+    if (soundtrackBlocked) return;
+    audio.play().catch(() => { soundtrackBlocked = true; });
+  }
+}
+
+function unlockSoundtrack() {
+  if (!soundtrackBlocked) return;
+  soundtrackBlocked = false;
+  syncSoundtrack();
+}
 
 async function readBody(response, onBytes) {
   const reader = response.body.getReader();
@@ -191,6 +229,7 @@ function tick(now) {
     if (canShow(time) && canShow(next)) time = next;
   }
   if (summary) syncNeeds();
+  syncSoundtrack();
   holdAuto = Math.max(0, holdAuto - dt);
   if (!dragging && holdAuto === 0 && !reduced && !still) autoYaw += dt * 0.16;
   const shown = summary ? Math.min(time, summary.duration) : 0;
@@ -220,7 +259,7 @@ function formatTime(t) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-playBtn.addEventListener("click", () => setPlaying(!playing));
+playBtn.addEventListener("click", () => { unlockSoundtrack(); setPlaying(!playing); });
 document.querySelector("#closer").addEventListener("click", () => renderer?.zoom(0.86));
 document.querySelector("#farther").addEventListener("click", () => renderer?.zoom(1.16));
 scrub.addEventListener("pointerdown", () => { scrubbing = true; });
@@ -250,8 +289,10 @@ canvas.addEventListener("pointercancel", () => { dragging = false; });
 window.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || event.target !== document.body) return;
   event.preventDefault();
+  unlockSoundtrack();
   setPlaying(!playing);
 });
+window.addEventListener("pointerdown", unlockSoundtrack);
 window.addEventListener("resize", () => renderer?.resize());
 
 setPlaying(playing);
