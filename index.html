@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omlin — 眼前的高斯</title>
+  <meta name="description" content="Omlin 在 Apple Vision Pro 上观看高斯模型。这一页用浏览器播放应用自带的光丝 O4D。">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:title" content="Omlin — 眼前的高斯">
+  <meta property="og:description" content="Apple Vision Pro 上的高斯查看器。这一页正在播放光丝。">
+  <meta property="og:image" content="images/Omlin-Silk-hero.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top">Omlin</a>
+    <nav>
+      <a href="#silk">光丝</a>
+      <a href="#product">产品</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="光丝模型">
+      <div class="stage">
+        <canvas id="stage" aria-label="正在播放的 Omlin 光丝模型。用鼠标拖动可以转动。"></canvas>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Apple Vision Pro</p>
+        <h1>把高斯模型放在眼前。</h1>
+        <p class="lede">Omlin 在头显里打开模型。这一页播放的是应用自带的光丝：<span id="points">63,145</span> 个高斯，<span id="seconds">16</span> 秒写完自己的名字，再回到起点。</p>
+      </div>
+      <div class="hud">
+        <p id="status" class="status" role="status">正在准备光丝</p>
+        <div class="transport">
+          <button id="play" type="button" aria-pressed="true">暂停</button>
+          <span id="phase" class="phase"></span>
+          <span id="clock" class="clock">0:00</span>
+          <label class="scrub-label">
+            <span class="visually-hidden">播放进度</span>
+            <input id="scrub" type="range" min="0" max="16" value="0" step="0.01">
+          </label>
+          <button id="closer" type="button">靠近</button>
+          <button id="farther" type="button">远离</button>
+        </div>
+        <p class="hint">电脑上拖动可以转动，空格键暂停。手机会自己慢慢转。</p>
+      </div>
+    </section>
+
+    <section id="silk" class="block">
+      <div class="block-head">
+        <p class="eyebrow">光丝</p>
+        <h2>十六秒，绕回来。</h2>
+      </div>
+      <div class="prose">
+        <p>五个字母由一束束细长的高斯排成。它们先停在笔画上，光沿着笔顺走。接着每一笔流进 i 上方的点，点涨成球，丝线绕着它转。然后按落笔的顺序写回去。循环合上的时候，每一颗高斯都回到原来的位置。</p>
+        <p>这份文件叫 Omlin-Silk.o4d，是 Omlin 自己的动态格式。头显里的「光丝签名」用同一套办法：在画布上写，当场生成一段循环，不需要联网。</p>
+      </div>
+      <figure class="frames">
+        <figure>
+          <img src="images/Omlin-Silk-hero.png" alt="薄荷绿的光丝排成 Omlin 五个字母，i 上有一颗彩色的点" width="800" height="800">
+          <figcaption>停在笔画上</figcaption>
+        </figure>
+        <figure>
+          <img src="images/Omlin-Silk-drain.png" alt="字母散成光丝，汇向一颗彩色的球" width="800" height="800">
+          <figcaption>流向光球</figcaption>
+        </figure>
+        <figure>
+          <img src="images/Omlin-Silk-orb.png" alt="彩色光丝缠成的球，周围有细小的光点" width="800" height="800">
+          <figcaption>绕着光球</figcaption>
+        </figure>
+        <figure>
+          <img src="images/Omlin-Silk-write.png" alt="光丝从彩色球伸回字母 O 和竖笔" width="800" height="800">
+          <figcaption>写回字母</figcaption>
+        </figure>
+      </figure>
+    </section>
+
+    <section id="product" class="block">
+      <div class="block-head">
+        <p class="eyebrow">产品</p>
+        <h2>头显里打开文件。</h2>
+      </div>
+      <dl class="facts">
+        <dt>本机观看</dt>
+        <dd>导入或下载之后，在 Apple Vision Pro 上打开。正式版不需要 Omlin 账号。</dd>
+        <dt>能打开的文件</dt>
+        <dd>PLY、SPLAT、SOG、SSOG，以及会动的 4DGS 和 O4D。O4D 把一条时间线分成首尾相接的窗口，位置、旋转、颜色和透明度跟着采样走，也可以带一段声音。</dd>
+        <dt>大场景</dt>
+        <dd>Metal 在设备上渲染，按距离换细节。带行走数据的场景可以在模型里面走动。</dd>
+        <dt>光丝签名</dt>
+        <dd>在画布上写或画，当场生成一段循环的 O4D，放进自己的模型库。</dd>
+        <dt>iPhone</dt>
+        <dd>iPhone 上的 Omlin 是伴侣。两台设备在同一个 Wi-Fi，配对之后可以查看较小的模型、把文件传给头显，也可以在访客模式里控制头显中的场景。</dd>
+        <dt>从照片生成</dt>
+        <dd>可以交给 Idol 或 Tripo 生成模型。密钥留在自己的设备上。</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>这一页在浏览器里解码并播放 Omlin-Silk.o4d。网页用的是同一份采样，码流改成了 zlib，方便浏览器解压。走动、手势和本机模型库在 Vision Pro 上。</p>
+    <p>Omlin</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
