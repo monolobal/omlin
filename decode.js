@@ -1,6 +1,7 @@
+// SPDX-License-Identifier: MIT
 // Browser decoder for Omlin .o4d (version 1).
 //
-// The file is the format in docs/O4D-FORMAT.md. Streams are zlib, which is what
+// The file is the format in o4d/SPEC.md. Streams are zlib, which is what
 // DecompressionStream can inflate. Inverse DCT of one time sample runs in a
 // small SIMD WebAssembly loop so a window stays ahead of playback.
 
