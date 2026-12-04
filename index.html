@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Omlin — 眼前的高斯</title>
   <meta name="description" content="Omlin 在 Apple Vision Pro 上观看高斯模型。这一页用浏览器播放应用自带的光丝 O4D。">
   <meta name="theme-color" content="#07080b">
@@ -41,8 +41,10 @@
             <span class="visually-hidden">播放进度</span>
             <input id="scrub" type="range" min="0" max="16" value="0" step="0.01">
           </label>
-          <button id="closer" type="button">靠近</button>
-          <button id="farther" type="button">远离</button>
+          <div class="zoom">
+            <button id="closer" type="button">靠近</button>
+            <button id="farther" type="button">远离</button>
+          </div>
         </div>
         <p class="hint">电脑上拖动可以转动，空格键暂停。手机会自己慢慢转。</p>
       </div>

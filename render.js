@@ -176,6 +176,8 @@ export function createRenderer(canvas) {
   let order = new Uint32Array(1);
   let keys = new Float32Array(1);
   let fitted = false;
+  let fittedCompact = false;
+  let fittedAspect = 0;
   let scaleKey = null;
   const target = [0, -0.04, 0];
   let distance = 1.7;
@@ -235,19 +237,26 @@ export function createRenderer(canvas) {
     return [z0, z1, z2];
   }
 
+  function compactLayout() {
+    return window.matchMedia("(max-width: 800px)").matches;
+  }
+
   function fit() {
-    if (fitted) return;
-    // The silk word is about 0.9 m wide and 0.3 m tall. Frame all of it,
-    // a little to the right so the title has room.
     const aspect = gl.drawingBufferWidth / Math.max(1, gl.drawingBufferHeight);
+    const compact = compactLayout();
+    if (fitted && fittedCompact === compact && Math.abs(aspect - fittedAspect) < 0.08) return;
+    // The silk word is about 0.9 m wide and 0.3 m tall.
     const fovY = 26 * Math.PI / 180;
     const tanY = Math.tan(fovY * 0.5);
     const tanX = tanY * aspect;
-    const portrait = aspect < 1;
-    distance = Math.max((portrait ? 0.72 : 0.95) / Math.max(tanX, 0.05), 0.34 / tanY);
-    target[0] = portrait ? 0 : -0.12;
-    target[1] = 0.0;
+    const halfW = compact ? 0.56 : 0.95;
+    const halfH = compact ? 0.24 : 0.34;
+    distance = Math.max(halfW / Math.max(tanX, 0.05), halfH / tanY);
+    target[0] = compact ? 0 : -0.12;
+    target[1] = compact ? -0.03 : 0;
     fitted = true;
+    fittedCompact = compact;
+    fittedAspect = aspect;
   }
 
   function resize() {
@@ -313,7 +322,7 @@ export function createRenderer(canvas) {
     gl.uniformMatrix4fv(locs.view, false, view);
     gl.uniform2f(locs.focal, fy, fy);
     gl.uniform2f(locs.half, canvas.width * 0.5, canvas.height * 0.5);
-    gl.uniform1f(locs.lift, canvas.width > canvas.height ? 0.3 : 0.62);
+    gl.uniform1f(locs.lift, compactLayout() ? 0 : 0.3);
     bindTextures();
     gl.clearColor(0.027, 0.031, 0.043, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
