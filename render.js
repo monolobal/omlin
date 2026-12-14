@@ -12,7 +12,6 @@ uniform sampler2D uScale;
 uniform mat4 uView;
 uniform vec2 uFocal;
 uniform vec2 uHalf;
-uniform float uLift;
 out vec2 vDelta;
 out vec3 vConic;
 out vec4 vColor;
@@ -75,7 +74,7 @@ void main() {
   vec2 center = vec2(cam.x * uFocal.x * inv, cam.y * uFocal.y * inv);
   vec2 delta = e1 * aCorner.x * r1 + e2 * aCorner.y * r2;
   vec2 pix = center + delta;
-  gl_Position = vec4(pix.x / uHalf.x, pix.y / uHalf.y + uLift, 0.0, 1.0);
+  gl_Position = vec4(pix / uHalf, 0.0, 1.0);
   float invDet = 1.0 / det;
   vConic = vec3(c, -b, a) * invDet;
   vDelta = delta;
@@ -145,7 +144,6 @@ export function createRenderer(canvas) {
     view: gl.getUniformLocation(program, "uView"),
     focal: gl.getUniformLocation(program, "uFocal"),
     half: gl.getUniformLocation(program, "uHalf"),
-    lift: gl.getUniformLocation(program, "uLift"),
   };
   ["uPos", "uQuat", "uColor", "uScale"].forEach((name, unit) => {
     gl.uniform1i(gl.getUniformLocation(program, name), unit);
@@ -179,7 +177,7 @@ export function createRenderer(canvas) {
   let fittedCompact = false;
   let fittedAspect = 0;
   let scaleKey = null;
-  const target = [0, -0.04, 0];
+  const target = [0, -0.03, 0];
   let distance = 1.7;
   const view = new Float32Array(16);
 
@@ -249,11 +247,9 @@ export function createRenderer(canvas) {
     const fovY = 26 * Math.PI / 180;
     const tanY = Math.tan(fovY * 0.5);
     const tanX = tanY * aspect;
-    const halfW = compact ? 0.56 : 0.95;
-    const halfH = compact ? 0.24 : 0.34;
+    const halfW = compact ? 0.56 : 0.68;
+    const halfH = compact ? 0.24 : 0.27;
     distance = Math.max(halfW / Math.max(tanX, 0.05), halfH / tanY);
-    target[0] = compact ? 0 : -0.12;
-    target[1] = compact ? -0.03 : 0;
     fitted = true;
     fittedCompact = compact;
     fittedAspect = aspect;
@@ -322,7 +318,6 @@ export function createRenderer(canvas) {
     gl.uniformMatrix4fv(locs.view, false, view);
     gl.uniform2f(locs.focal, fy, fy);
     gl.uniform2f(locs.half, canvas.width * 0.5, canvas.height * 0.5);
-    gl.uniform1f(locs.lift, compactLayout() ? 0 : 0.3);
     bindTextures();
     gl.clearColor(0.027, 0.031, 0.043, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);

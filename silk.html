@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>光丝签名 · Omlin</title>
+  <meta name="description" content="在浏览器中观看 Omlin 的光丝签名。拖动旋转这段 16 秒的 O4D 动画，打开配乐，听光丝回到起点。">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:image" content="images/Omlin-Silk-hero.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="silk.css">
+</head>
+<body>
+  <header>
+    <a href="./#silk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      返回 Omlin
+    </a>
+    <h1>光丝签名</h1>
+    <a href="https://github.com/monolobal/omlin/blob/main/o4d/SPEC.zh-CN.md">
+      O4D 规范
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+    </a>
+  </header>
+  <main>
+    <div class="stage">
+      <img src="images/Omlin-Silk-hero.png" alt="薄荷绿的光丝写出 Omlin，彩色光球悬在 i 上方。">
+      <canvas id="stage" aria-label="Omlin 光丝模型，可以拖动旋转"></canvas>
+    </div>
+    <div class="panel">
+      <p id="status" role="status"></p>
+      <a id="retry" href="" hidden>重新载入</a>
+      <noscript>请开启 JavaScript 以播放这段光丝动画。</noscript>
+      <div id="controls" hidden>
+        <div class="info">
+          <p><span id="phase"></span> <span class="count"><span id="points">63,145</span> 个高斯</span></p>
+          <p>拖动旋转<span class="keys"> · 空格键播放或暂停</span></p>
+        </div>
+        <div class="transport">
+          <button id="play" type="button" aria-label="播放" title="播放">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+              <path class="paused" d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/>
+              <path class="playing" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            </svg>
+          </button>
+          <span class="timing"><span id="clock">0:00</span> / <span id="seconds">0:16</span></span>
+          <input id="scrub" type="range" aria-label="播放进度" min="0" max="16" value="0" step="0.01">
+          <div class="sound">
+            <button id="mute" type="button" aria-label="开启配乐" title="开启配乐" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+                <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              </svg>
+            </button>
+            <input id="volume" type="range" aria-label="配乐音量" min="0" max="100" value="0" disabled>
+          </div>
+          <div class="zoom">
+            <button id="farther" type="button" aria-label="远离" title="远离">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button id="closer" type="button" aria-label="靠近" title="靠近">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

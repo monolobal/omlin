@@ -12,24 +12,25 @@ const scrub = document.querySelector("#scrub");
 const playBtn = document.querySelector("#play");
 const pointsEl = document.querySelector("#points");
 const secondsEl = document.querySelector("#seconds");
+const controls = document.querySelector("#controls");
+const muteBtn = document.querySelector("#mute");
+const volume = document.querySelector("#volume");
+const stage = document.querySelector(".stage");
 
 let soundtrack = null;
 let soundtrackStart = 0;
-let soundtrackBlocked = false;
+let soundOn = false;
+let lastVolume = 100;
 
 let renderer = null;
-try {
-  renderer = createRenderer(canvas);
-} catch (error) {
-  statusEl.textContent = error.message || "画面没有准备好";
-}
-const worker = new Worker(new URL("./decode-worker.js", import.meta.url), { type: "module" });
+let worker = null;
+const loading = new AbortController();
 
 let summary = null;
 let playing = !reduced && !still;
 let scrubbing = false;
 let time = Number(params.get("t") || 0);
-let summaryReady = false;
+let dirty = true;
 const records = [];
 const asked = new Set();
 let urgentSent = -1;
@@ -44,12 +45,27 @@ let pointerX = 0;
 let pointerY = 0;
 let lastTick = performance.now();
 
-if (!renderer) statusEl.textContent = "这个浏览器没有 WebGL2，下面仍是光丝的画面。";
+function fail(message) {
+  if (loading.signal.aborted) return;
+  loading.abort();
+  worker?.terminate();
+  soundtrack?.pause();
+  stage.classList.remove("live");
+  controls.hidden = true;
+  statusEl.textContent = message;
+  document.querySelector("#retry").hidden = false;
+}
+
+function label(button, text, pressed) {
+  button.title = text;
+  button.setAttribute("aria-label", text);
+  button.setAttribute("aria-pressed", String(pressed));
+}
 
 function setPlaying(next) {
   playing = next;
-  playBtn.textContent = playing ? "暂停" : "播放";
-  playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+  label(playBtn, playing ? "暂停" : "播放", playing);
+  syncSoundtrack();
 }
 
 function phase(t) {
@@ -94,17 +110,19 @@ function syncNeeds() {
   for (let i = 0; i < count; i++) if (i !== w && i !== next) drop(i);
 }
 
-worker.onmessage = (event) => {
+function handleMessage(event) {
   const msg = event.data;
   if (msg.cmd === "ready") {
     summary = msg.summary;
-    summaryReady = true;
-    const seconds = Math.round(summary.duration);
+    time = Number.isFinite(time) ? Math.min(summary.duration, Math.max(0, time)) : 0;
     scrub.max = String(summary.duration);
-    secondsEl.textContent = String(seconds);
+    secondsEl.textContent = formatTime(summary.duration);
     const slots = summary.windows[0]?.slots || 0;
     pointsEl.textContent = slots.toLocaleString("zh-CN");
     statusEl.textContent = "正在解码光丝";
+    // The worker preloads these windows on open, even for a deep link.
+    asked.add(0);
+    asked.add(1);
     syncNeeds();
   } else if (msg.cmd === "window") {
     if (!asked.has(msg.w)) return;
@@ -122,24 +140,32 @@ worker.onmessage = (event) => {
   } else if (msg.cmd === "audio") {
     attachSoundtrack(msg);
   } else if (msg.cmd === "error") {
-    statusEl.textContent = msg.message;
+    fail("光丝解码失败，请换用支持解压缩的新版浏览器。");
   }
-};
+}
 
 function attachSoundtrack(msg) {
   const type = msg.codec === "mp3" ? "audio/mpeg" : "audio/mp4";
   soundtrack = new Audio(URL.createObjectURL(new Blob([msg.bytes], { type })));
   soundtrack.preload = "auto";
   const gain = Number(msg.gain);
-  soundtrack.volume = Number.isFinite(gain) ? Math.min(1, Math.max(0, gain)) : 1;
+  if (Number.isFinite(gain) && gain > 0) lastVolume = Math.min(100, Math.round(100 * gain));
   soundtrackStart = Number(msg.start) || 0;
+  soundtrack.addEventListener("loadedmetadata", () => {
+    muteBtn.disabled = volume.disabled = false;
+  });
+  soundtrack.addEventListener("error", () => {
+    muteBtn.disabled = volume.disabled = true;
+    muteBtn.title = "当前浏览器不支持这段配乐";
+  });
 }
 
 function syncSoundtrack() {
   const audio = soundtrack;
-  if (!audio || !summary || !Number.isFinite(audio.duration)) return;
+  if (!audio || !summary || !Number.isFinite(audio.duration) || loading.signal.aborted) return;
   const local = time - soundtrackStart;
-  const audible = playing && !scrubbing && local >= 0 && local < audio.duration - 0.02;
+  const audible = soundOn && playing && !scrubbing && !document.hidden &&
+    canShow(time) && local >= 0 && local < audio.duration - 0.02;
   if (!audible) {
     if (!audio.paused) audio.pause();
     return;
@@ -147,47 +173,43 @@ function syncSoundtrack() {
   const drifted = Math.abs(audio.currentTime - local) > 0.15;
   if (audio.paused || drifted) {
     if (drifted) audio.currentTime = local;
-    if (soundtrackBlocked) return;
-    audio.play().catch(() => { soundtrackBlocked = true; });
+    if (audio.paused) audio.play().catch((error) => {
+      if (error.name !== "AbortError") setVolume(0);
+    });
   }
 }
 
-function unlockSoundtrack() {
-  if (!soundtrackBlocked) return;
-  soundtrackBlocked = false;
+function setVolume(value) {
+  soundOn = value > 0;
+  if (soundOn) lastVolume = value;
+  volume.value = String(value);
+  soundtrack.volume = value / 100;
+  label(muteBtn, soundOn ? "静音" : "开启配乐", soundOn);
   syncSoundtrack();
 }
 
-async function readBody(response, onBytes) {
-  const reader = response.body.getReader();
-  const chunks = [];
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    onBytes(value.byteLength);
-  }
-  return chunks;
-}
-
 async function loadModel() {
-  const manifest = await fetch("models/parts.json");
+  const { signal } = loading;
+  const manifest = await fetch("models/parts.json", { signal });
   if (!manifest.ok) throw new Error("没有读到光丝模型");
   const { total, parts } = await manifest.json();
-  const chunks = [];
+  const all = new Uint8Array(total);
   let loaded = 0;
   const mb = (total / 1048576).toFixed(0);
   for (const name of parts) {
-    const response = await fetch("models/" + name);
+    const response = await fetch("models/" + name, { signal });
     if (!response.ok) throw new Error("没有读到光丝模型");
-    chunks.push(...await readBody(response, (n) => {
-      loaded += n;
-      statusEl.textContent = `正在下载光丝，${Math.min(100, Math.round(loaded / total * 100))}%（约 ${mb} MB）`;
-    }));
+    const reader = response.body.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      all.set(value, loaded);
+      loaded += value.byteLength;
+      const progress = `正在载入光丝 · ${Math.round(loaded / total * 100)}%（约 ${mb} MB）`;
+      if (statusEl.textContent !== progress) statusEl.textContent = progress;
+    }
   }
-  const all = new Uint8Array(loaded);
-  let offset = 0;
-  for (const chunk of chunks) { all.set(chunk, offset); offset += chunk.byteLength; }
+  if (loaded !== total) throw new Error("光丝模型下载不完整");
   statusEl.textContent = "正在解码光丝";
   worker.postMessage({ cmd: "open", buffer: all.buffer }, [all.buffer]);
 }
@@ -221,35 +243,39 @@ function canShow(t) {
 }
 
 function tick(now) {
+  if (loading.signal.aborted) return;
+  requestAnimationFrame(tick);
   const dt = Math.min(0.05, (now - lastTick) / 1000);
   lastTick = now;
-  if (playing && !scrubbing && summary) {
+  if (!summary || (!playing && !dirty && frames > 2)) return;
+  if (playing && !scrubbing) {
     let next = time + dt;
     if (next >= summary.duration) next -= summary.duration;
     if (canShow(time) && canShow(next)) time = next;
   }
-  if (summary) syncNeeds();
+  syncNeeds();
   syncSoundtrack();
   holdAuto = Math.max(0, holdAuto - dt);
-  if (!dragging && holdAuto === 0 && !reduced && !still) autoYaw += dt * 0.16;
-  const shown = summary ? Math.min(time, summary.duration) : 0;
-  if (!scrubbing) scrub.value = String(shown);
-  clockEl.textContent = formatTime(shown);
-  phaseEl.textContent = summary ? phase(shown) : "";
-  if (renderer && summary) {
-    const sample = frameAt(time >= summary.duration ? 0 : time);
-    if (sample) {
-      renderer.draw(sample.frame, sample.scale, autoYaw + userYaw, pitch);
-      frames += 1;
-      window.__frames = frames;
-      if (frames === 1) {
-        document.querySelector(".stage")?.classList.add("live");
-        statusEl.textContent = "";
-      }
-      if (still && frames > 2) window.__ready = 1;
-    }
+  if (frames && playing && !scrubbing && !dragging && holdAuto === 0 && !reduced && !still) autoYaw += dt * 0.16;
+  if (!scrubbing) scrub.value = String(time);
+  const clock = formatTime(time);
+  if (clockEl.textContent !== clock) {
+    clockEl.textContent = clock;
+    scrub.setAttribute("aria-valuetext", clock + " / " + secondsEl.textContent);
   }
-  requestAnimationFrame(tick);
+  const currentPhase = phase(time);
+  if (phaseEl.textContent !== currentPhase) phaseEl.textContent = currentPhase;
+  const sample = frameAt(time);
+  if (!sample) return;
+  renderer.draw(sample.frame, sample.scale, autoYaw + userYaw, pitch);
+  dirty = false;
+  window.__frames = ++frames;
+  if (frames === 1) {
+    stage.classList.add("live");
+    statusEl.textContent = "";
+    controls.hidden = false;
+  }
+  if (still && frames > 2) window.__ready = 1;
 }
 
 function formatTime(t) {
@@ -259,42 +285,65 @@ function formatTime(t) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-playBtn.addEventListener("click", () => { unlockSoundtrack(); setPlaying(!playing); });
-document.querySelector("#closer").addEventListener("click", () => renderer?.zoom(0.86));
-document.querySelector("#farther").addEventListener("click", () => renderer?.zoom(1.16));
+function zoom(factor) {
+  renderer.zoom(factor);
+  dirty = true;
+}
+playBtn.addEventListener("click", () => setPlaying(!playing));
+muteBtn.addEventListener("click", () => setVolume(soundOn ? 0 : lastVolume));
+volume.addEventListener("input", () => setVolume(Number(volume.value)));
+document.querySelector("#closer").addEventListener("click", () => zoom(0.86));
+document.querySelector("#farther").addEventListener("click", () => zoom(1.16));
 scrub.addEventListener("pointerdown", () => { scrubbing = true; });
-scrub.addEventListener("input", () => { time = Number(scrub.value); });
+scrub.addEventListener("input", () => {
+  time = Number(scrub.value);
+  dirty = true;
+});
 scrub.addEventListener("pointerup", () => { scrubbing = false; });
-scrub.addEventListener("change", () => { scrubbing = false; time = Number(scrub.value); });
+scrub.addEventListener("pointercancel", () => { scrubbing = false; });
+scrub.addEventListener("change", () => { scrubbing = false; });
 
 canvas.addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "mouse" && event.button !== 0) return;
-  if (event.pointerType !== "mouse") return;
+  if (!event.isPrimary || event.button !== 0) return;
   dragging = true;
   pointerX = event.clientX;
   pointerY = event.clientY;
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", (event) => {
-  if (!dragging) return;
+  if (!dragging || !event.isPrimary) return;
+  dirty = true;
   userYaw -= (event.clientX - pointerX) * 0.005;
   pitch = Math.max(-0.55, Math.min(0.7, pitch + (event.clientY - pointerY) * 0.0035));
   pointerX = event.clientX;
   pointerY = event.clientY;
   holdAuto = 2.5;
 });
-canvas.addEventListener("pointerup", () => { dragging = false; });
-canvas.addEventListener("pointercancel", () => { dragging = false; });
+canvas.addEventListener("lostpointercapture", () => { dragging = false; });
+canvas.addEventListener("webglcontextlost", () => fail("图形渲染已中断。请重新载入光丝。"));
 
 window.addEventListener("keydown", (event) => {
-  if (event.code !== "Space" || event.target !== document.body) return;
+  if (event.code !== "Space" || controls.hidden || event.target.closest("button, a")) return;
   event.preventDefault();
-  unlockSoundtrack();
-  setPlaying(!playing);
+  if (!event.repeat) setPlaying(!playing);
 });
-window.addEventListener("pointerdown", unlockSoundtrack);
-window.addEventListener("resize", () => renderer?.resize());
+window.addEventListener("resize", () => { dirty = true; });
+document.addEventListener("visibilitychange", syncSoundtrack);
 
-setPlaying(playing);
-loadModel().catch((error) => { statusEl.textContent = error.message || "模型没有载入"; });
-requestAnimationFrame(tick);
+function start() {
+  statusEl.textContent = "正在准备光丝";
+  if (!window.DecompressionStream) return fail("浏览器不支持解压缩，已显示静帧。");
+  try {
+    renderer = createRenderer(canvas);
+    if (!renderer) return fail("浏览器不支持 WebGL 2，已显示静帧。");
+    worker = new Worker(new URL("./decode-worker.js", import.meta.url), { type: "module" });
+  } catch {
+    return fail("无法启动三维播放器，当前显示光丝静帧。");
+  }
+  worker.onmessage = handleMessage;
+  worker.onerror = () => fail("无法启动光丝解码器。");
+  setPlaying(playing);
+  loadModel().catch(() => fail("光丝模型加载失败，请检查网络连接。"));
+  requestAnimationFrame(tick);
+}
+start();

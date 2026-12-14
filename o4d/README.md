@@ -23,7 +23,7 @@ O4D is the file format [Omlin](https://monolobal.github.io/omlin/) uses for Gaus
 | `python/check.py` | 解码测试文件，和 `expected.json` 对照。 |
 | `fixtures/` | 两个很小的 `.o4d`，以及参考实现从中读出的数值。 |
 | `js/check.mjs` | 用浏览器解码器解 `plain.o4d`，和 `expected.json` 对照。 |
-| [`../decode.js`](../decode.js) | 浏览器解码器，[介绍页](https://monolobal.github.io/omlin/)用的就是它。只读 zlib 流和不压缩的流。 |
+| [`../decode.js`](../decode.js) | [光丝播放器](https://monolobal.github.io/omlin/silk.html)使用的浏览器解码器。只读 zlib 流和不压缩的流。 |
 
 ## 读一份文件
 
