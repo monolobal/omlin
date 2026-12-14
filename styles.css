@@ -81,13 +81,13 @@ nav a:hover, .more:hover, footer a:hover, .faq a:hover, .features a:hover { colo
 .devices svg { width: 30px; color: #ebf2f8; }
 h1 {
   margin: 24px 0 22px -.045em;
-  font-size: clamp(62px, min(6.15vw, 9.8svh), 106px);
+  font-size: clamp(46px, min(5.45vw, 9.8svh), 88px);
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -.045em;
   text-wrap: nowrap;
 }
-html:lang(en) h1 { font-size: clamp(48px, min(5.55vw, 9svh), 90px); line-height: 1.03; letter-spacing: -.047em; word-spacing: .035em; }
+html:lang(en) h1 { font-size: clamp(36px, min(4.05vw, 8svh), 65px); line-height: 1.1; letter-spacing: -.04em; word-spacing: .035em; }
 h1 em {
   font-style: normal;
   color: var(--mint);
@@ -272,7 +272,7 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px); }
   .brand img { width: 38px; height: 38px; }
   nav { gap: 20px; font-size: 14px; }
   .language { padding: 9px 12px; font-size: 13px; gap: 7px; }
-  h1 { font-size: 7vw; }
+  h1 { font-size: 6.15vw; }
   .intro { padding: 28px 0 34px; }
   .hero { min-height: 440px; }
   .lead { font-size: 15px; }
@@ -290,7 +290,7 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px); }
   .faq h2 { margin-bottom: 30px; }
   footer { gap: 15px; flex-wrap: wrap; }
   footer small { width: 100%; }
-  html:lang(en) h1 { font-size: 6vw; }
+  html:lang(en) h1 { font-size: 4.45vw; }
   .language svg { display: none; }
 }
 @media (max-width: 680px) {
@@ -324,11 +324,11 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px); }
   .intro { text-align: center; padding: 28px 0 0; }
   .intro .actions, .devices { justify-content: center; }
   .intro .actions { font-size: clamp(14px, 4vw, 16px); }
+  .intro .primary { padding-inline: clamp(11px, 3.6vw, 18px); }
   .devices { font-size: 13px; gap: 8px; }
   .devices svg { width: 25px; }
-  h1 { font-size: clamp(44px, 11.6vw, 62px); line-height: 1.12; letter-spacing: -.04em; margin: 15px 0; }
-  html:lang(zh) h1 em { margin-right: -.65em; }
-  html:lang(en) h1 { font-size: clamp(42px, 12vw, 65px); }
+  h1 { font-size: clamp(36px, 11.6vw, 62px); line-height: 1.12; letter-spacing: -.04em; margin: 15px 0; }
+  html:lang(en) h1 { font-size: clamp(25px, 8.8vw, 58px); }
   .availability { font-size: 12px; margin-top: 14px; }
   .lead { line-height: 1.75; margin-inline: auto; }
   .actions { gap: clamp(14px, 5.5vw, 25px); flex-wrap: wrap; }
