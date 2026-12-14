@@ -319,7 +319,10 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px); }
   .silk-film { height: clamp(240px, 74vw, 425px); }
   .language svg { display: block; }
   .silk-film video { width: 100%; height: calc(100% - 30px); top: 0; }
-  .silk-film figcaption { font-size: 12px; gap: 9px; bottom: 0; }
+  .silk-film figcaption { font-size: 12px; gap: 9px; bottom: 0; white-space: nowrap; }
+  #seek { width: clamp(68px, 26vw, 145px); margin: 0; }
+  #launch h2 { font-size: 22px; }
+  #launch p { font-size: 15px; }
   #toggle { width: 30px; height: 30px; }
   .intro { text-align: center; padding: 28px 0 0; }
   .intro .actions, .devices { justify-content: center; }
