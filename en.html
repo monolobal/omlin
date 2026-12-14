@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Omlin · Write your name in light</title>
+  <meta name="description" content="Write in midair on Apple Vision Pro. Watch the strokes gather into an orb of light, then trace your handwriting again. Explore Silk Signature in your browser.">
+  <meta name="theme-color" content="#05070b">
+  <link rel="canonical" href="https://monolobal.github.io/omlin/en.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://monolobal.github.io/omlin/">
+  <link rel="alternate" hreflang="en" href="https://monolobal.github.io/omlin/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Omlin · Write your name in light">
+  <meta property="og:description" content="Write in midair on Apple Vision Pro. Watch the strokes gather into an orb of light, then trace your handwriting again. Explore Silk Signature in your browser.">
+  <meta property="og:image" content="https://monolobal.github.io/omlin/images/Omlin-Silk-write.png">
+  <meta property="og:image:alt" content="A glowing orb traces Omlin in strands of light.">
+  <meta property="og:url" content="https://monolobal.github.io/omlin/en.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/omlin.jpg">
+  <link rel="stylesheet" href="styles.css?v=silk1">
+  <script type="module" src="showcase.js?v=silk1"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8a1.5 1.5 0 0 1 2.25-1.3l12 7.2a1.5 1.5 0 0 1 0 2.6l-12 7.2A1.5 1.5 0 0 1 6 19.2Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.5 5.5v13m7-13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></symbol>
+  </svg>
+
+  <header class="wrap top">
+    <a class="brand" href="#top"><img src="images/omlin.jpg" width="44" height="44" alt="">Omlin</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#silk">Silk Signature</a>
+      <a href="#product">Experiences</a>
+      <a href="#films">Omlin Lab</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="language" href="./" lang="zh-CN"><svg aria-hidden="true"><use href="#globe"/></svg>简体中文</a>
+    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="silk" aria-labelledby="headline">
+      <div class="intro">
+        <p class="devices"><svg width="31" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11c0-6 3-8.5 15-8.5S32 5 32 11c0 5.4-2.5 8.5-6.3 8.5-3.6 0-5.2-3.9-8.7-3.9s-5.1 3.9-8.7 3.9C4.5 19.5 2 16.4 2 11Z"/><path d="M6 10c0-2.6 1.8-3.8 4-3.8"/></svg> Apple Vision Pro</p>
+        <h1 id="headline">Write your<br>name <em>in light.</em></h1>
+        <p class="lead">Pinch to write in midair. Watch the strokes gather into a glowing orb, then follow the music as Omlin traces your handwriting again.</p>
+        <div class="actions">
+          <a class="primary" href="silk.html?lang=en" title="Rotate the animation and play music · About 56 MB"><svg aria-hidden="true"><use href="#play"/></svg>Explore in 3D</a>
+          <a class="more" id="notify" href="mailto:db2023@qq.com?subject=Omlin%201.0%20launch%20notification&amp;body=Please%20let%20me%20know%20at%20this%20email%20address%20when%20Omlin%201.0%20is%20available%20on%20the%20App%20Store.%20Thank%20you%21" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg>Notify me</a>
+        </div>
+        <p class="availability">Coming to the App Store · One purchase, no subscription</p>
+      </div>
+      <figure class="silk-film">
+        <video id="ambient" muted loop playsinline preload="none" poster="videos/silk.jpg" aria-label="Silk Signature preview. Glowing strokes gather into an orb and spell Omlin again."><source media="(max-width: 680px)" src="videos/silk-small.mp4" type="video/mp4"><source src="videos/silk.mp4" type="video/mp4"></video>
+        <figcaption>
+          <button id="toggle" aria-label="Play animation" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+          Silk Signature
+          <input type="range" id="seek" min="0" max="16" step="0.05" value="0" aria-label="Animation timeline" hidden>
+          <span id="stamp">0:16</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" id="product" aria-labelledby="product-title">
+      <p class="kicker">Experiences</p>
+      <h2 id="product-title">From a single apple to an ancient city.</h2>
+      <div class="features">
+        <article>
+          <div class="visual"><img src="images/Apple.jpg" alt="A red apple with a bite taken out of it" width="640" height="480" loading="lazy"></div>
+          <h3>Take a bite with a pinch.</h3>
+          <p>Open Biteable Apple. Look at the spot you want to bite and pinch. Lean in to see the flesh spring back. On iPhone or iPad, tap the apple to take a bite.</p>
+        </article>
+        <article>
+          <div class="visual"><img src="images/Trogir.jpg" width="960" height="960" alt="An alley lined with stone walls and wooden doors in Trogir" loading="lazy"></div>
+          <h3>Walk the streets of Trogir.</h3>
+          <p>Download a compatible scene from SuperSplat and explore it at life size on Apple Vision Pro. To travel farther, look at a spot on the ground and pinch.</p>
+          <small><a href="https://superspl.at/scene/14bac5b2">Trogir</a> · Paolo Tosolini · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Cropped</small>
+        </article>
+        <article>
+          <div class="visual phone"><img src="images/iphone.jpg" width="540" height="1174" alt="Silk Signature playing on iPhone" loading="lazy"></div>
+          <h3>Choose a scene for a friend.</h3>
+          <p>Preview models and play animations on iPhone or iPad. Pair with Apple Vision Pro to transfer files both ways or switch scenes for a friend in Guest Mode.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section films" id="films" aria-labelledby="film-title">
+      <div class="film-head">
+        <div>
+          <h2 id="film-title">Omlin Lab</h2>
+          <p>Experiments recorded in the visionOS Simulator. Not included in Omlin 1.0.</p>
+        </div>
+        <div class="controls">
+          <button class="round prev" id="back" aria-label="Scroll back"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="round" id="forward" aria-label="Scroll forward"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+      <div class="reel" id="reel">
+        <a href="videos/morph.mp4" data-description="Pinch and lift the jellyfish to unfold a pair of wings. Let the butterfly land on your palm, then raise your hand to set it free.">
+          <img src="videos/morph.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>Jellyfish to butterfly</strong><time datetime="PT10S">0:10</time></span>
+        </a>
+        <a href="videos/bubble.mp4" data-description="Pull a bubble apart with both hands. Nudge the two bubbles together and watch them merge.">
+          <img src="videos/bubble.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>Soap bubbles</strong><time datetime="PT6S">0:06</time></span>
+        </a>
+        <a href="videos/palms.mp4" data-description="Bring your hands together. A trefoil knot in one palm dissolves into light and blooms into a lotus in the other.">
+          <img src="videos/palms.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>From palm to palm</strong><time datetime="PT14S">0:14</time></span>
+        </a>
+        <a href="videos/flow.mp4" data-description="Pinch the jellyfish and trace a spiral of light. Catch the trail with your other hand to form a loop.">
+          <img src="videos/flow.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>Ribbons of light</strong><time datetime="PT7S">0:07</time></span>
+        </a>
+        <a href="videos/shatter.mp4" data-description="Spread your hands to scatter the pieces of a knot. Keep pinching and bring your hands together to put it back together.">
+          <img src="videos/shatter.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>Shatter and restore</strong><time datetime="PT8S">0:08</time></span>
+        </a>
+        <a href="videos/flight.mp4" data-description="Release a butterfly from your palm and watch a flock take its place. Bring your hands together to draw the flock into a heart.">
+          <img src="videos/flight.jpg" width="560" height="420" alt="">
+          <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>A heart in flight</strong><time datetime="PT8S">0:08</time></span>
+        </a>
+      </div>
+      <a class="more watch" id="watch" href="videos/morph.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Play all experiments</a>
+    </section>
+
+    <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <div>
+        <details>
+          <summary>Which devices can I use?</summary>
+          <p>Create Silk Signatures and explore walkable scenes on Apple Vision Pro. On iPhone and iPad, import your own files, preview models and play animations independently. Pairing is optional.</p>
+        </details>
+        <details>
+          <summary>How can I try Silk Signature in my browser?</summary>
+          <p>Open the <a href="silk.html?lang=en">interactive preview</a>. Drag to rotate the piece, turn on the music or pause to follow a strand through the letters. The sample downloads about 56 MB and requires WebGL 2. Creating your own signature requires Apple Vision Pro.</p>
+        </details>
+        <details>
+          <summary>Do I need an account or a subscription?</summary>
+          <p>A one-time purchase includes all features in Omlin 1.0. You can try the built-in apple and Silk animation offline without an Omlin account. Third-party websites may require their own sign-in.</p>
+        </details>
+        <details>
+          <summary>Which files can I import?</summary>
+          <p>Omlin supports 3D Gaussian splats in Gaussian PLY, SPLAT, SOG v2 and v3, and layered SSOG v1, including its ZIP archives. Play animated gaussian-birth 4DGS and O4D files with synchronized audio when present.</p>
+          <p>Importing from Files creates a local copy. Deleting it from the library leaves your original file intact.</p>
+        </details>
+        <details>
+          <summary>Can I use Omlin offline?</summary>
+          <p>View local models and animations offline. For scenes from SuperSplat, Apple Vision Pro downloads scene settings and collision data when available. Once saved, you can explore offline. If the download fails, you can still preview an imported model. Omlin can also build collision data locally for some PLY and SOG models.</p>
+        </details>
+        <details>
+          <summary>How do I pair my devices?</summary>
+          <p>Update both devices, connect them to the same trusted Wi-Fi network and allow local network access. Enter the six-character code shown on Apple Vision Pro on your iPhone or iPad. Models, previews and controls travel directly over an encrypted local connection.</p>
+        </details>
+        <details id="privacy">
+          <summary>What data does Omlin collect?</summary>
+          <p>Analytics are off by default. If you opt in on a device, Omlin sends usage, performance and diagnostic events with a random installation ID to events.omlin.space in China. These records exclude pairing IDs, models, photos, stroke paths, filenames, URLs and keys. Turn analytics off in About at any time to clear pending events and the local ID. All features remain available. <a href="privacy.html#en">Read the privacy policy</a>.</p>
+        </details>
+        <details>
+          <summary>What is open source?</summary>
+          <p>The <a href="https://github.com/monolobal/omlin/tree/main/o4d">O4D specification, reference implementation and test files</a> are on GitHub, along with the source for the web player. Omlin Lab experiments are available as videos only.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="images/omlin.jpg" width="44" height="44" alt="">Omlin</a>
+    <a href="https://github.com/monolobal/omlin/tree/main/o4d">O4D format<svg aria-hidden="true" class="small"><use href="#external"/></svg></a>
+    <a href="https://github.com/monolobal/omlin">GitHub<svg aria-hidden="true" class="small"><use href="#external"/></svg></a>
+    <a href="privacy.html#en">Privacy</a>
+    <a href="mailto:db2023@qq.com">Contact</a>
+    <small>© 2026 Monolobal</small>
+  </footer>
+
+  <dialog id="launch" aria-labelledby="launch-title">
+    <form method="dialog"><button class="round" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="launch-title">Omlin launch alert</h2>
+    <p>Want an email when Omlin launches? Open the draft below and send it to us to request a notification.</p>
+    <a class="primary" href="mailto:db2023@qq.com?subject=Omlin%201.0%20launch%20notification&amp;body=Please%20let%20me%20know%20at%20this%20email%20address%20when%20Omlin%201.0%20is%20available%20on%20the%20App%20Store.%20Thank%20you%21"><svg aria-hidden="true"><use href="#mail"/></svg>Open email draft</a>
+    <p>Or email <a href="mailto:db2023@qq.com">db2023@qq.com</a></p>
+  </dialog>
+
+  <dialog id="player" aria-labelledby="clip-title" aria-describedby="clip-text">
+    <div class="player-head">
+      <span>Omlin Lab · visionOS Simulator</span>
+      <button class="round" id="exit" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <video id="movie" controls playsinline muted preload="none" aria-labelledby="clip-title" aria-describedby="clip-text"></video>
+    <div class="player-foot">
+      <div aria-live="polite"><h3 id="clip-title"></h3><p id="clip-text"></p></div>
+      <div class="controls">
+        <span id="counter"></span>
+        <button class="round prev" id="previous" aria-label="Previous clip"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button class="round" id="next" aria-label="Next clip"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

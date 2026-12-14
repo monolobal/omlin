@@ -1,9 +1,11 @@
 const byId = id => document.getElementById(id);
+const en = document.documentElement.lang === "en";
 
 // Keep existing links to a particular frame of the O4D demo working.
 const params = new URLSearchParams(location.search);
 if (params.has("still") || params.has("t")) {
-  location.replace("silk.html" + location.search);
+  if (en) params.set("lang", "en");
+  location.replace("silk.html?" + params.toString());
 }
 
 const menu = document.querySelector(".menu");
@@ -26,6 +28,8 @@ document.addEventListener("keydown", event => {
 
 const ambient = byId("ambient");
 const toggle = byId("toggle");
+const launch = byId("launch");
+const seek = byId("seek");
 const player = byId("player");
 const movie = byId("movie");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,7 +37,7 @@ let animate = !reduced.matches && !navigator.connection?.saveData;
 let onScreen = false;
 
 function syncAmbient() {
-  if (animate && onScreen && !player.open && !document.hidden) {
+  if (animate && onScreen && !player.open && !launch.open && !document.hidden) {
     ambient.play().catch(() => {}); // The poster and manual play control remain available.
   } else {
     ambient.pause();
@@ -41,8 +45,31 @@ function syncAmbient() {
 }
 function updateToggle() {
   toggle.querySelector("use").setAttribute("href", ambient.paused ? "#play" : "#pause");
-  toggle.setAttribute("aria-label", ambient.paused ? "播放背景视频" : "暂停背景视频");
+  toggle.setAttribute("aria-label", ambient.paused
+    ? (en ? "Play animation" : "播放光丝动画")
+    : (en ? "Pause animation" : "暂停光丝动画"));
 }
+function updateProgress() {
+  if (!Number.isFinite(ambient.duration)) return;
+  seek.hidden = false;
+  seek.max = ambient.duration;
+  seek.value = ambient.currentTime;
+  seek.style.setProperty("--played", (100 * ambient.currentTime / ambient.duration) + "%");
+  byId("stamp").textContent = "0:" + String(Math.floor(ambient.currentTime)).padStart(2, "0");
+}
+ambient.addEventListener("loadedmetadata", updateProgress);
+ambient.addEventListener("timeupdate", updateProgress);
+seek.addEventListener("input", () => {
+  ambient.currentTime = Number(seek.value);
+  updateProgress();
+});
+byId("notify").addEventListener("click", event => {
+  if (!launch.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  launch.showModal();
+  syncAmbient();
+});
+launch.addEventListener("close", syncAmbient);
 toggle.hidden = false;
 toggle.addEventListener("click", () => {
   animate = ambient.paused;
@@ -51,7 +78,7 @@ toggle.addEventListener("click", () => {
 ambient.addEventListener("play", updateToggle);
 ambient.addEventListener("pause", updateToggle);
 reduced.addEventListener("change", () => {
-  animate = !reduced.matches;
+  animate = !reduced.matches && !navigator.connection?.saveData;
   syncAmbient();
 });
 new IntersectionObserver(([entry]) => {
@@ -103,7 +130,9 @@ movie.addEventListener("ended", () => {
   if (continuous && current < clips.length - 1) showClip(current + 1);
 });
 movie.addEventListener("error", () => {
-  if (player.open) byId("clip-text").textContent = "视频暂时无法加载。请检查网络，或选择另一段演示。";
+  if (player.open) byId("clip-text").textContent = en
+    ? "Unable to load this video. Check your connection or try another clip."
+    : "视频暂时无法加载。请检查网络，或选择另一段演示。";
 });
 byId("previous").addEventListener("click", () => showClip(current - 1));
 byId("next").addEventListener("click", () => showClip(current + 1));

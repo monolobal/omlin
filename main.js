@@ -2,6 +2,8 @@ import { createRenderer, mixFrame } from "./render.js";
 
 const params = new URLSearchParams(location.search);
 const still = params.has("still");
+const english = document.documentElement.lang === "en";
+const text = (zh, en) => english ? en : zh;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const canvas = document.querySelector("#stage");
@@ -64,16 +66,16 @@ function label(button, text, pressed) {
 
 function setPlaying(next) {
   playing = next;
-  label(playBtn, playing ? "暂停" : "播放", playing);
+  label(playBtn, playing ? text("暂停", "Pause") : text("播放", "Play"), playing);
   syncSoundtrack();
 }
 
 function phase(t) {
-  if (t < 3) return "停在笔画上";
-  if (t < 7.5) return "流向光球";
-  if (t < 11.3) return "绕着光球";
-  if (t < 14.2) return "写回字母";
-  return "回到起点";
+  if (t < 3) return text("停在笔画上", "Lettering");
+  if (t < 7.5) return text("流向光球", "Gathering");
+  if (t < 11.3) return text("绕着光球", "Orbiting");
+  if (t < 14.2) return text("写回字母", "Retracing");
+  return text("回到起点", "Returning");
 }
 
 function windowIndex(t) {
@@ -118,8 +120,8 @@ function handleMessage(event) {
     scrub.max = String(summary.duration);
     secondsEl.textContent = formatTime(summary.duration);
     const slots = summary.windows[0]?.slots || 0;
-    pointsEl.textContent = slots.toLocaleString("zh-CN");
-    statusEl.textContent = "正在解码光丝";
+    pointsEl.textContent = slots.toLocaleString(document.documentElement.lang);
+    statusEl.textContent = text("正在解码光丝", "Decoding Silk Signature…");
     // The worker preloads these windows on open, even for a deep link.
     asked.add(0);
     asked.add(1);
@@ -136,11 +138,11 @@ function handleMessage(event) {
     if (!rec || msg.state >= rec.samples.length) return;
     rec.samples[msg.state] = { pos: msg.pos, quat: msg.quat, rgba: msg.rgba };
   } else if (msg.cmd === "progress") {
-    if (!frames) statusEl.textContent = `正在解码，第 ${msg.w + 1} 段`;
+    if (!frames) statusEl.textContent = text(`正在解码，第 ${msg.w + 1} 段`, `Decoding segment ${msg.w + 1}…`);
   } else if (msg.cmd === "audio") {
     attachSoundtrack(msg);
   } else if (msg.cmd === "error") {
-    fail("光丝解码失败，请换用支持解压缩的新版浏览器。");
+    fail(text("光丝解码失败，请换用支持解压缩的新版浏览器。", "Unable to decode Silk Signature. Try a newer browser that supports decompression."));
   }
 }
 
@@ -156,7 +158,7 @@ function attachSoundtrack(msg) {
   });
   soundtrack.addEventListener("error", () => {
     muteBtn.disabled = volume.disabled = true;
-    muteBtn.title = "当前浏览器不支持这段配乐";
+    label(muteBtn, text("当前浏览器不支持这段配乐", "Your browser can’t play this soundtrack."), false);
   });
 }
 
@@ -184,33 +186,34 @@ function setVolume(value) {
   if (soundOn) lastVolume = value;
   volume.value = String(value);
   soundtrack.volume = value / 100;
-  label(muteBtn, soundOn ? "静音" : "开启配乐", soundOn);
+  label(muteBtn, soundOn ? text("静音", "Mute") : text("开启配乐", "Play music"), soundOn);
   syncSoundtrack();
 }
 
 async function loadModel() {
   const { signal } = loading;
   const manifest = await fetch("models/parts.json", { signal });
-  if (!manifest.ok) throw new Error("没有读到光丝模型");
+  if (!manifest.ok) throw new Error(text("没有读到光丝模型", "Silk model unavailable"));
   const { total, parts } = await manifest.json();
   const all = new Uint8Array(total);
   let loaded = 0;
   const mb = (total / 1048576).toFixed(0);
   for (const name of parts) {
     const response = await fetch("models/" + name, { signal });
-    if (!response.ok) throw new Error("没有读到光丝模型");
+    if (!response.ok) throw new Error(text("没有读到光丝模型", "Silk model unavailable"));
     const reader = response.body.getReader();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
       all.set(value, loaded);
       loaded += value.byteLength;
-      const progress = `正在载入光丝 · ${Math.round(loaded / total * 100)}%（约 ${mb} MB）`;
+      const percent = Math.round(loaded / total * 100);
+      const progress = english ? `Loading Silk Signature · ${percent}% of ${mb} MB` : `正在载入光丝 · ${percent}%（约 ${mb} MB）`;
       if (statusEl.textContent !== progress) statusEl.textContent = progress;
     }
   }
-  if (loaded !== total) throw new Error("光丝模型下载不完整");
-  statusEl.textContent = "正在解码光丝";
+  if (loaded !== total) throw new Error(text("光丝模型下载不完整", "Incomplete Silk model download"));
+  statusEl.textContent = text("正在解码光丝", "Decoding Silk Signature…");
   worker.postMessage({ cmd: "open", buffer: all.buffer }, [all.buffer]);
 }
 
@@ -320,7 +323,7 @@ canvas.addEventListener("pointermove", (event) => {
   holdAuto = 2.5;
 });
 canvas.addEventListener("lostpointercapture", () => { dragging = false; });
-canvas.addEventListener("webglcontextlost", () => fail("图形渲染已中断。请重新载入光丝。"));
+canvas.addEventListener("webglcontextlost", () => fail(text("图形渲染已中断。请重新载入光丝。", "Rendering stopped. Reload to try again.")));
 
 window.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || controls.hidden || event.target.closest("button, a")) return;
@@ -331,19 +334,19 @@ window.addEventListener("resize", () => { dirty = true; });
 document.addEventListener("visibilitychange", syncSoundtrack);
 
 function start() {
-  statusEl.textContent = "正在准备光丝";
-  if (!window.DecompressionStream) return fail("浏览器不支持解压缩，已显示静帧。");
+  statusEl.textContent = text("正在准备光丝", "Preparing Silk Signature…");
+  if (!window.DecompressionStream) return fail(text("浏览器不支持解压缩，已显示静帧。", "Showing a still image because your browser doesn’t support decompression."));
   try {
     renderer = createRenderer(canvas);
-    if (!renderer) return fail("浏览器不支持 WebGL 2，已显示静帧。");
+    if (!renderer) return fail(text("浏览器不支持 WebGL 2，已显示静帧。", "Showing a still image because WebGL 2 is unavailable."));
     worker = new Worker(new URL("./decode-worker.js", import.meta.url), { type: "module" });
   } catch {
-    return fail("无法启动三维播放器，当前显示光丝静帧。");
+    return fail(text("无法启动三维播放器，当前显示光丝静帧。", "The 3D player couldn’t start. Showing a still image."));
   }
   worker.onmessage = handleMessage;
-  worker.onerror = () => fail("无法启动光丝解码器。");
+  worker.onerror = () => fail(text("无法启动光丝解码器。", "Unable to start the Silk decoder."));
   setPlaying(playing);
-  loadModel().catch(() => fail("光丝模型加载失败，请检查网络连接。"));
+  loadModel().catch(() => fail(text("光丝模型加载失败，请检查网络连接。", "Unable to load Silk Signature. Check your connection and try again.")));
   requestAnimationFrame(tick);
 }
 start();

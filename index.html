@@ -3,76 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Omlin — 把高斯世界捧在手心</title>
-  <meta name="description" content="在 Apple Vision Pro 上与高斯模型互动，走进 3DGS 场景，用光丝签名创作 4DGS 动画。用 iPhone 预览和互传作品，观看 Omlin 最新的空间交互实验。">
+  <title>Omlin · 把名字写成一颗光球</title>
+  <meta name="description" content="戴上 Apple Vision Pro，用手指在空中写字，看光丝汇成一颗球，再沿着你的笔顺展开。在浏览器中旋转、播放 Omlin 的光丝签名。">
   <meta name="theme-color" content="#05070b">
-  <meta property="og:title" content="Omlin — 把高斯世界捧在手心">
-  <meta property="og:description" content="为 Apple Vision Pro 和 iPhone 打造的高斯空间体验。观看水母化蝶、双掌互变等交互实验。">
-  <meta property="og:image" content="https://monolobal.github.io/omlin/videos/tide.jpg">
+  <link rel="canonical" href="https://monolobal.github.io/omlin/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://monolobal.github.io/omlin/">
+  <link rel="alternate" hreflang="en" href="https://monolobal.github.io/omlin/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Omlin · 把名字写成一颗光球">
+  <meta property="og:description" content="戴上 Apple Vision Pro，用手指在空中写字，看光丝汇成一颗球，再沿着你的笔顺展开。在浏览器中旋转、播放 Omlin 的光丝签名。">
+  <meta property="og:image" content="https://monolobal.github.io/omlin/images/Omlin-Silk-write.png">
+  <meta property="og:image:alt" content="彩色光球正用光丝写出 Omlin。">
   <meta property="og:url" content="https://monolobal.github.io/omlin/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/omlin.jpg">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="showcase.js"></script>
+  <link rel="stylesheet" href="styles.css?v=silk1">
+  <script type="module" src="showcase.js?v=silk1"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8a1.5 1.5 0 0 1 2.25-1.3l12 7.2a1.5 1.5 0 0 1 0 2.6l-12 7.2A1.5 1.5 0 0 1 6 19.2Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.5 5.5v13m7-13v13"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></symbol>
   </svg>
 
   <header class="wrap top">
     <a class="brand" href="#top"><img src="images/omlin.jpg" width="44" height="44" alt="">Omlin</a>
     <nav id="nav" aria-label="主导航">
-      <a href="#films">交互演示</a>
-      <a href="#product">产品体验</a>
       <a href="#silk">光丝签名</a>
+      <a href="#product">更多体验</a>
+      <a href="#films">Omlin Lab</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="github" href="https://github.com/monolobal/omlin" aria-label="在 GitHub 查看 Omlin 网站与 O4D 开放格式">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-      GitHub<svg class="small" aria-hidden="true"><use href="#external"/></svg>
-    </a>
-    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
-    </button>
+    <a class="language" href="en.html" lang="en"><svg aria-hidden="true"><use href="#globe"/></svg>English</a>
+    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </header>
 
   <main>
-    <section class="hero wrap" aria-labelledby="headline">
+    <section class="hero wrap" id="silk" aria-labelledby="headline">
       <div class="intro">
-        <p class="devices">
-          <svg width="31" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11c0-6 3-8.5 15-8.5S32 5 32 11c0 5.4-2.5 8.5-6.3 8.5-3.6 0-5.2-3.9-8.7-3.9s-5.1 3.9-8.7 3.9C4.5 19.5 2 16.4 2 11Z"/><path d="M6 10c0-2.6 1.8-3.8 4-3.8"/></svg>
-          Apple Vision Pro <span></span> iPhone
-        </p>
-        <h1 id="headline">把高斯世界<br><em>捧在手心。</em></h1>
-        <p class="lead">Omlin 把 3DGS 和 4DGS 作品带到你眼前。用双手触碰模型，走进古城的街巷，或用指尖在空中写下流动的光。</p>
+        <p class="devices"><svg width="31" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11c0-6 3-8.5 15-8.5S32 5 32 11c0 5.4-2.5 8.5-6.3 8.5-3.6 0-5.2-3.9-8.7-3.9s-5.1 3.9-8.7 3.9C4.5 19.5 2 16.4 2 11Z"/><path d="M6 10c0-2.6 1.8-3.8 4-3.8"/></svg> Apple Vision Pro</p>
+        <h1 id="headline">把名字写成<br><em>一颗光球。</em></h1>
+        <p class="lead">捏合手指，在空中写下名字。看笔画汇成光球，再伴着音乐，沿着你的笔顺重新展开。</p>
         <div class="actions">
-          <a class="primary" id="watch" href="videos/morph.mp4"><svg aria-hidden="true"><use href="#play"/></svg>观看交互演示</a>
-          <a class="more" href="#product">了解产品<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="primary" href="silk.html" title="旋转光丝作品，播放配乐 · 约 56 MB"><svg aria-hidden="true"><use href="#play"/></svg>互动预览</a>
+          <a class="more" id="notify" href="mailto:db2023@qq.com?subject=Omlin%201.0%20%E4%B8%8A%E6%9E%B6%E9%80%9A%E7%9F%A5&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E8%AF%B7%E5%9C%A8%20Omlin%201.0%20%E4%B8%8A%E6%9E%B6%20App%20Store%20%E6%97%B6%E9%80%9A%E8%BF%87%E6%AD%A4%E9%82%AE%E7%AE%B1%E9%80%9A%E7%9F%A5%E6%88%91%E3%80%82%E8%B0%A2%E8%B0%A2%EF%BC%81" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg>上架时通知我</a>
         </div>
+        <p class="availability">即将登陆 App Store · 一次购买，无需订阅</p>
       </div>
-      <figure class="tide">
-        <video id="ambient" muted loop playsinline preload="none" poster="videos/tide.jpg" aria-label="水母伸展触须，渐渐变成一只蓝色的蝴蝶，再变回水母。实验效果渲染视频。"><source media="(max-width: 680px)" src="videos/tide-small.mp4" type="video/mp4"><source src="videos/tide.mp4" type="video/mp4"></video>
+      <figure class="silk-film">
+        <video id="ambient" muted loop playsinline preload="none" poster="videos/silk.jpg" aria-label="光丝签名作品预览。笔画汇成光球，再重新写出 Omlin。"><source media="(max-width: 680px)" src="videos/silk-small.mp4" type="video/mp4"><source src="videos/silk.mp4" type="video/mp4"></video>
         <figcaption>
-          <button id="toggle" aria-label="播放背景视频" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
-          水母化蝶 <span>实验预览</span>
+          <button id="toggle" aria-label="播放光丝动画" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+          光丝签名
+          <input type="range" id="seek" min="0" max="16" step="0.05" value="0" aria-label="动画进度" hidden>
+          <span id="stamp">0:16</span>
         </figcaption>
       </figure>
     </section>
 
-    <section class="wrap films" id="films" aria-labelledby="film-title">
+    <section class="wrap section" id="product" aria-labelledby="product-title">
+      <p class="kicker">更多体验</p>
+      <h2 id="product-title">从一颗苹果，到一座古城。</h2>
+      <div class="features">
+        <article>
+          <div class="visual"><img src="images/Apple.jpg" alt="被咬了一口的红苹果" width="640" height="480" loading="lazy"></div>
+          <h3>看着苹果，捏一下。</h3>
+          <p>打开内置的「能咬的苹果」，看向想咬的地方，轻轻一捏，苹果就会缺一块。靠近看看果肉如何回弹。用 iPhone 或 iPad 也能轻点屏幕咬一口。</p>
+        </article>
+        <article>
+          <div class="visual"><img src="images/Trogir.jpg" width="960" height="960" alt="特罗吉尔的一条窄巷，两旁是石墙和木门" loading="lazy"></div>
+          <h3>走进特罗吉尔的石巷。</h3>
+          <p>从 SuperSplat 下载支持空间探索的场景，在 Vision Pro 上按真实尺度四处走走。想去远处？看向那里的地面，轻捏一下。</p>
+          <small><a href="https://superspl.at/scene/14bac5b2">特罗吉尔巷子</a> · Paolo Tosolini · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 画面已裁切</small>
+        </article>
+        <article>
+          <div class="visual phone"><img src="images/iphone.jpg" width="540" height="1174" alt="iPhone 上的 Omlin 正在播放光丝作品" loading="lazy"></div>
+          <h3>朋友戴上头显，你来选景。</h3>
+          <p>在 iPhone 或 iPad 上独立预览模型、播放动画。与 Vision Pro 配对后，你可以双向传输作品，或在访客模式下为朋友切换场景。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section films" id="films" aria-labelledby="film-title">
       <div class="film-head">
         <div>
-          <h2 id="film-title">手边互动</h2>
-          <p>实验功能 · visionOS 模拟器录屏，暂未纳入正式版</p>
+          <h2 id="film-title">Omlin Lab</h2>
+          <p>交互实验 · visionOS 模拟器录屏，未包含在 1.0 中</p>
         </div>
         <div class="controls">
-          <button class="round prev" id="back" aria-label="向前浏览演示" aria-controls="reel" disabled><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-          <button class="round" id="forward" aria-label="向后浏览演示" aria-controls="reel"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="round prev" id="back" aria-label="向前浏览演示"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="round" id="forward" aria-label="向后浏览演示"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
         </div>
       </div>
       <div class="reel" id="reel">
@@ -101,51 +126,23 @@
           <span class="label"><svg aria-hidden="true"><use href="#play"/></svg><strong>蝶群成心</strong><time datetime="PT8S">0:08</time></span>
         </a>
       </div>
-    </section>
-
-    <section class="wrap section" id="product" aria-labelledby="product-title">
-      <p class="kicker">产品体验</p>
-      <h2 id="product-title">从一颗苹果，到一座古城。</h2>
-      <div class="features">
-        <article>
-          <div class="visual"><img src="images/Apple.jpg" alt="露出浅色果肉的红苹果" width="640" height="480" loading="lazy"></div>
-          <h3>看着苹果，捏一下。</h3>
-          <p>打开内置的「能咬的苹果」，看向想咬的地方，轻轻一捏，果皮就会缺一块。靠近看看果肉如何回弹。在 iPhone 上，轻点屏幕也能咬一口。</p>
-        </article>
-        <article>
-          <div class="visual"><img src="images/Trogir.jpg" width="960" height="960" alt="特罗吉尔的一条窄巷，两侧是石墙和木门" loading="lazy"></div>
-          <h3>走进特罗吉尔的石巷。</h3>
-          <p>从 SuperSplat 下载支持空间探索的场景，在 Vision Pro 上按真实尺度四处走走。单手捏住拖动就能行走，双手可以转向。想去远处？看向那里的地面，轻捏一下。</p>
-          <small><a href="https://superspl.at/scene/14bac5b2">特罗吉尔巷子</a> · Paolo Tosolini · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 画面已裁切</small>
-        </article>
-        <article>
-          <div class="visual phone"><img src="images/iphone.jpg" width="540" height="1174" alt="iPhone 上的 Omlin 正在播放光丝作品" loading="lazy"></div>
-          <h3>朋友戴上头显，你来选景。</h3>
-          <p>iPhone 可以独立预览模型、播放动态作品。与 Vision Pro 配对后，两台设备可以互传原件。开启访客模式，你就能在手机上为朋友切换场景。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section silk" id="silk" aria-labelledby="silk-title">
-      <div>
-        <p class="kicker">光丝签名</p>
-        <h2 id="silk-title">把笔迹留在空中。</h2>
-        <p>戴上 Vision Pro，捏住手指写字或画画，松手收笔。Omlin 记下每一笔的先后和远近，在本机生成一段带配乐的 O4D 循环动画，保存到你的模型库。</p>
-        <p>试试这段 16 秒的内置作品。63,145 颗高斯沿着笔画流动，汇成一颗光球，再一笔一笔写出 Omlin。</p>
-        <div class="actions">
-          <a class="primary" href="silk.html"><svg aria-hidden="true"><use href="#play"/></svg>播放光丝模型</a>
-          <span>约 56 MB · WebGL 2</span>
-        </div>
-      </div>
-      <a class="signature" href="silk.html" aria-label="打开 16 秒的光丝播放器"><img src="images/Omlin-Silk-hero.png" width="800" height="800" loading="lazy" alt="薄荷绿的光丝排成 Omlin"></a>
+      <a class="more watch" id="watch" href="videos/morph.mp4"><svg aria-hidden="true"><use href="#play"/></svg>连续播放全部实验</a>
     </section>
 
     <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">常见问题</h2>
       <div>
         <details>
+          <summary>哪些设备可以使用 Omlin？</summary>
+          <p>在 Apple Vision Pro 上创作光丝签名、探索支持行走的场景。iPhone 和 iPad 无需连接头显，也能独立导入文件、预览模型和播放动画。</p>
+        </details>
+        <details>
+          <summary>怎样在网页里体验光丝签名？</summary>
+          <p>打开<a href="silk.html">互动预览</a>，拖动旋转作品，开启配乐，或暂停看光丝怎样穿过每一笔。浏览器会加载约 56 MB 的内置作品，需要支持 WebGL 2。创作自己的签名需要 Apple Vision Pro。</p>
+        </details>
+        <details>
           <summary>需要订阅或注册账号吗？</summary>
-          <p>Omlin 一次付费下载包含当前正式版的全部应用功能，无需订阅或注册 Omlin 账号。内置的苹果和光丝可以直接离线体验。第三方网站可能要求登录，照片生成服务另行计费。</p>
+          <p>Omlin 一次付费下载包含当前正式版的全部应用功能，无需订阅或注册 Omlin 账号。内置的苹果和光丝可以直接离线体验。访问第三方网站时，网站可能要求单独登录。</p>
         </details>
         <details>
           <summary>可以导入哪些文件？</summary>
@@ -158,18 +155,13 @@
           <p>导入带有 SuperSplat 来源的 SOG 或 SSOG 时，Vision Pro 会尝试联网获取场景设置和碰撞数据。碰撞和入口数据备齐后就能离线探索。获取失败时仍可预览已导入的模型。部分 PLY 和 SOG 也能在头显上生成碰撞数据。</p>
         </details>
         <details>
-          <summary>怎样连接 iPhone 和 Vision Pro？</summary>
-          <p>两台设备连入同一个可信的 Wi-Fi，允许本地网络访问。在 Vision Pro 的「iPhone」页面找到六位配对码，输入到手机上。模型、预览和控制指令在两台设备间直接传输，本地传输目前未加密。</p>
-        </details>
-        <details>
-          <summary>可以用自己的照片生成模型吗？</summary>
-          <p>在提供该功能的地区，使用自己的 fal.ai 密钥即可选择 Idol 或 SAM 3D Objects。中国大陆 App Store 店面及店面未确认时不显示这项功能。</p>
-          <p>选图和预览在本机完成。确认生成后，所选图片和你填写的 SAM 目标词会发送给 fal.ai，生成的高斯 PLY 模型会下载到本机。服务费由 fal.ai 另行收取。</p>
+          <summary>怎样将 iPhone 或 iPad 连接到 Vision Pro？</summary>
+          <p>两台设备连入同一个可信的 Wi-Fi，允许本地网络访问。在 Vision Pro 的「iPhone」页面找到六位字母数字配对码，输入到 iPhone 或 iPad 上。请在两台设备上都更新 Omlin。设备通过本地加密连接直接传输模型、预览和控制指令。</p>
         </details>
         <details id="privacy">
           <summary>Omlin 会收集哪些使用数据？</summary>
-          <p>为改进产品，应用会自动发送功能使用、性能和诊断记录，包含随机安装标识和适用时的配对标识。离线记录会在联网后重试发送。</p>
-          <p>记录不含模型、照片、笔画轨迹、目标词、文件名、网址或密钥。模型的准备和渲染都在本机完成，Omlin 不会把模型上传给开发者。</p>
+          <p>产品分析默认关闭。在这台设备上允许「参与产品改进计划」后，应用才会向位于中国的 events.omlin.space 发送产品交互、性能和诊断记录，包含本次授权期间的随机安装标识。</p>
+          <p>记录不含配对标识、模型、照片、笔迹轨迹、文件名、网址或密钥。两台设备可分别选择，拒绝不会限制功能。可在「关于」中随时关闭，同时清除本机待发记录和分析标识。<a href="privacy.html">阅读隐私政策</a></p>
         </details>
         <details>
           <summary>哪些内容已经开源？</summary>
@@ -179,11 +171,21 @@
     </section>
   </main>
   <footer class="wrap">
-    <a class="brand" href="#top"><img src="images/omlin.jpg" alt="" width="44" height="44" loading="lazy">Omlin</a>
-    <a href="https://github.com/monolobal/omlin/tree/main/o4d">O4D 开放格式 <svg class="small" aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="brand" href="#top"><img src="images/omlin.jpg" width="44" height="44" alt="">Omlin</a>
+    <a href="https://github.com/monolobal/omlin/tree/main/o4d">O4D 开放格式<svg aria-hidden="true" class="small"><use href="#external"/></svg></a>
+    <a href="https://github.com/monolobal/omlin">GitHub<svg aria-hidden="true" class="small"><use href="#external"/></svg></a>
+    <a href="privacy.html">隐私政策</a>
     <a href="mailto:db2023@qq.com">联系我们</a>
     <small>© 2026 Monolobal</small>
   </footer>
+
+  <dialog id="launch" aria-labelledby="launch-title">
+    <form method="dialog"><button class="round" aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="launch-title">Omlin 上架通知</h2>
+    <p>想在 Omlin 上架时收到邮件？打开下方草稿，确认内容后发送给我们。</p>
+    <a class="primary" href="mailto:db2023@qq.com?subject=Omlin%201.0%20%E4%B8%8A%E6%9E%B6%E9%80%9A%E7%9F%A5&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E8%AF%B7%E5%9C%A8%20Omlin%201.0%20%E4%B8%8A%E6%9E%B6%20App%20Store%20%E6%97%B6%E9%80%9A%E8%BF%87%E6%AD%A4%E9%82%AE%E7%AE%B1%E9%80%9A%E7%9F%A5%E6%88%91%E3%80%82%E8%B0%A2%E8%B0%A2%EF%BC%81"><svg aria-hidden="true"><use href="#mail"/></svg>打开邮件草稿</a>
+    <p>也可直接发邮件至 <a href="mailto:db2023@qq.com">db2023@qq.com</a></p>
+  </dialog>
 
   <dialog id="player" aria-labelledby="clip-title" aria-describedby="clip-text">
     <div class="player-head">

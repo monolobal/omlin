@@ -6,19 +6,19 @@
   <title>光丝签名 · Omlin</title>
   <meta name="description" content="在浏览器中观看 Omlin 的光丝签名。拖动旋转这段 16 秒的 O4D 动画，打开配乐，听光丝回到起点。">
   <meta name="theme-color" content="#07080b">
-  <meta property="og:image" content="images/Omlin-Silk-hero.png">
+  <meta property="og:image" content="https://monolobal.github.io/omlin/images/Omlin-Silk-hero.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="silk.css">
 </head>
 <body>
   <header>
-    <a href="./#silk">
+    <a id="home" href="./#silk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-      返回 Omlin
+      <span data-en="Omlin">返回 Omlin</span>
     </a>
-    <h1>光丝签名</h1>
-    <a href="https://github.com/monolobal/omlin/blob/main/o4d/SPEC.zh-CN.md">
-      O4D 规范
+    <h1 data-en="Silk Signature">光丝签名</h1>
+    <a id="spec" href="https://github.com/monolobal/omlin/blob/main/o4d/SPEC.zh-CN.md">
+      <span data-en="O4D spec">O4D 规范</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
     </a>
   </header>
@@ -29,12 +29,12 @@
     </div>
     <div class="panel">
       <p id="status" role="status"></p>
-      <a id="retry" href="" hidden>重新载入</a>
-      <noscript>请开启 JavaScript 以播放这段光丝动画。</noscript>
+      <a id="retry" href="" hidden data-en="Reload">重新载入</a>
+      <noscript>请开启 JavaScript 以播放这段光丝动画。<br><span lang="en">Enable JavaScript to play Silk Signature.</span></noscript>
       <div id="controls" hidden>
         <div class="info">
-          <p><span id="phase"></span> <span class="count"><span id="points">63,145</span> 个高斯</span></p>
-          <p>拖动旋转<span class="keys"> · 空格键播放或暂停</span></p>
+          <p><span id="phase"></span> <span class="count"><span id="points">63,145</span> <span data-en="splats">个高斯</span></span></p>
+          <p><span data-en="Drag to rotate">拖动旋转</span><span class="keys" data-en=" · Press Space to play or pause"> · 空格键播放或暂停</span></p>
         </div>
         <div class="transport">
           <button id="play" type="button" aria-label="播放" title="播放">
@@ -67,6 +67,28 @@
       </div>
     </div>
   </main>
-  <script type="module" src="main.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get("lang") === "en") {
+      document.documentElement.lang = "en";
+      document.title = "Silk Signature · Omlin";
+      document.querySelector('meta[name="description"]').content =
+        "Watch Omlin’s 16-second Silk Signature loop in your browser. Drag to rotate the lettering and turn on the music.";
+      document.querySelector("#home").href = "en.html#silk";
+      document.querySelector("#spec").href = "https://github.com/monolobal/omlin/blob/main/o4d/SPEC.md";
+      document.querySelector(".stage img").alt = "Mint threads spell Omlin with a glowing orb above the i.";
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset.en);
+      const labels = {
+        stage: "Omlin Silk Signature. Drag to rotate.",
+        play: "Play", scrub: "Playback position", mute: "Play music", volume: "Music volume",
+        farther: "Zoom out", closer: "Zoom in"
+      };
+      for (const [id, label] of Object.entries(labels)) {
+        const el = document.getElementById(id);
+        el.setAttribute("aria-label", label);
+        if (el.title) el.title = label;
+      }
+    }
+  </script>
+  <script type="module" src="main.js?v=silk1"></script>
 </body>
 </html>
