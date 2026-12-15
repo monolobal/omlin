@@ -28,7 +28,6 @@ document.addEventListener("keydown", event => {
 
 const ambient = byId("ambient");
 const toggle = byId("toggle");
-const launch = byId("launch");
 const seek = byId("seek");
 const player = byId("player");
 const movie = byId("movie");
@@ -37,7 +36,7 @@ let animate = !reduced.matches && !navigator.connection?.saveData;
 let onScreen = false;
 
 function syncAmbient() {
-  if (animate && onScreen && !player.open && !launch.open && !document.hidden) {
+  if (animate && onScreen && !player.open && !document.hidden) {
     ambient.play().catch(() => {}); // The poster and manual play control remain available.
   } else {
     ambient.pause();
@@ -63,13 +62,6 @@ seek.addEventListener("input", () => {
   ambient.currentTime = Number(seek.value);
   updateProgress();
 });
-byId("notify").addEventListener("click", event => {
-  if (!launch.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  launch.showModal();
-  syncAmbient();
-});
-launch.addEventListener("close", syncAmbient);
 toggle.hidden = false;
 toggle.addEventListener("click", () => {
   animate = ambient.paused;
